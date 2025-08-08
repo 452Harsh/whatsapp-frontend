@@ -58,7 +58,7 @@ export default function LoginPage() {
           >
             activate the backend
           </Link>
-          . The backend is hosted on Render's free tier and will go inactive if there is no activity for ~15 minutes. The first request after inactivity may take 40–50 seconds to respond (cold start).
+          . The backend is hosted on Render free tier and will go inactive if there is no activity for ~15 minutes. The first request after inactivity may take 40–50 seconds to respond (cold start).
         </div>
 
         <p className="text-sm text-gray-500 text-center mb-6">
@@ -116,12 +116,13 @@ export default function LoginPage() {
         </form>
 
         {/* Extra Links */}
-        <p className="text-xs text-gray-500 text-center mt-4">
-          Don’t have an account?{" "}
-          <Link href="/auth/register" className="text-green-600 hover:underline">
-            Register
-          </Link>
-        </p>
+       <p className="text-xs text-gray-500 text-center mt-4">
+  Don&apos;t have an account?{" "}
+  <Link href="/auth/register" className="text-green-600 hover:underline">
+    Register
+  </Link>
+</p>
+
       </div>
     </div>
   );
