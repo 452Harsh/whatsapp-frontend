@@ -4,8 +4,14 @@ import { useState } from "react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
+interface FormData {
+  name?: string;
+  phone: string;
+  password: string;
+}
+
 export default function LoginPage() {
-  const [form, setForm] = useState({ phone: "", password: "" });
+  const [form, setForm] = useState<FormData>({ phone: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
@@ -20,9 +26,15 @@ export default function LoginPage() {
       const res = await api.post("/auth/login", form);
       login(res.data.token);
       router.push("/chat");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Login failed. Try again.");
-    } finally {
+    } catch (err: unknown) {
+  if (err instanceof Error && "response" in err) {
+    const apiError = err as { response?: { data?: { message?: string } } };
+    setError(apiError.response?.data?.message || "Login failed. Try again.");
+  } else {
+    setError("Login failed. Try again.");
+  }
+}
+     finally {
       setLoading(false);
     }
   };

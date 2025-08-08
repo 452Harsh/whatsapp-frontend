@@ -1,10 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import Image from "next/image";
 import Link from "next/link";
 
+interface User {
+  wa_id: string;
+  name: string;
+  phone: string;
+  avatar?: string;
+}
+
 export default function Sidebar() {
-  const [users, setUsers] = useState<any[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
 
   useEffect(() => {
     api.get("/users").then((res) => setUsers(res.data));
@@ -23,7 +31,7 @@ export default function Sidebar() {
           <Link key={user.wa_id} href={`/chat/${user.wa_id}`}>
             <div className="flex items-center gap-3 p-4 border-b hover:bg-green-50 transition-all duration-200 cursor-pointer">
               {/* Avatar */}
-              <img
+              <Image
                 src={
                   user.avatar ||
                   `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -31,6 +39,8 @@ export default function Sidebar() {
                   )}&background=0D8ABC&color=fff`
                 }
                 alt={user.name}
+                width={48}
+                height={48}
                 className="w-12 h-12 rounded-full object-cover border"
               />
 

@@ -1,10 +1,18 @@
 import React from "react";
+type MessageType = {
+  _id: string;
+  sender: string;
+  receiver: string;
+  message: string;
+  status?: string;
+  timestamp?: string;
+};
 
 export default function MessageBubble({
   message,
   currentUserWaId,
 }: {
-  message: any;
+  message: MessageType;
   currentUserWaId: string;
 }) {
   const isSender = message.sender === currentUserWaId;

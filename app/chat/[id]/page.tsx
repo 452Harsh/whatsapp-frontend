@@ -8,13 +8,24 @@ import Sidebar from "@/components/Sidebar";
 import MessageBubble from "@/components/MessageBubble";
 import ChatNavbar from "@/components/ChatNavbar";
 
+interface Message {
+  _id: string;
+  sender: string;
+  receiver: string;
+  message: string;
+  status: string;
+  createdAt: string;
+}
+
+
+
 export default function ChatPage() {
   const params = useParams();
   const wa_id = params.id as string;
   const { user } = useAuth();
   const router = useRouter();
 
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [messageNotFound, setMessageNotFound] = useState(false);
   const [loading, setLoading] = useState(true);

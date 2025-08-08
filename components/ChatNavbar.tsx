@@ -4,29 +4,41 @@ import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 
+interface Contact {
+  wa_id: string;
+  name: string;
+  phone?: string;
+}
+
 export default function ChatNavbar() {
   const router = useRouter();
   const { user, logout } = useAuth();
   const params = useParams();
   const wa_id = params.id as string;
 
-  const [contact, setContact] = useState<any>(null);
+  const [contact, setContact] = useState<Contact | null>(null);
 
   // Fetch contact details
   useEffect(() => {
     if (!wa_id) return;
-    api.get(`/users?phone=${wa_id}`).then((res) => {
-        console.log("Contact data:", res.data);
+    api.get<Contact[]>(`/users?phone=${wa_id}`).then((res) => {
+      console.log("Contact data:", res.data);
+
       if (Array.isArray(res.data) && res.data.length > 0) {
-        if(res.data[0].wa_id === user?.wa_id) {
-            setContact(user?.name ||"unknown");
+        if (res.data[0].wa_id === user?.wa_id) {
+          setContact({
+            wa_id: user.wa_id,
+            name: user.name,
+            phone: user.phone,
+          });
+        } else {
+          setContact(res.data[0]);
         }
-       
       } else {
         setContact(null);
       }
     });
-  }, [wa_id]);
+  }, [wa_id, user?.wa_id, user?.name, user?.phone]); // ✅ Fixed dependencies
 
   const handleLogout = () => {
     logout();
@@ -67,7 +79,7 @@ export default function ChatNavbar() {
         className="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm transition"
       >
         Logout
-      </button>
+      </button>nb
     </div>
   );
 }

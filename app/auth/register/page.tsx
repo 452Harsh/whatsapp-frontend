@@ -3,9 +3,21 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import type { AxiosError } from "axios";
+
+interface RegisterForm {
+  name: string;
+  phone: string;
+  wa_id: string;
+  password: string;
+}
+
+interface ApiErrorResponse {
+  message?: string;
+}
 
 export default function RegisterPage() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<RegisterForm>({
     name: "",
     phone: "",
     wa_id: "",
@@ -25,8 +37,9 @@ export default function RegisterPage() {
       const res = await api.post("/auth/register", form);
       login(res.data.token);
       router.push("/chat");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Registration failed");
+    } catch (err: unknown) {
+      const axiosErr = err as AxiosError<ApiErrorResponse>;
+      setError(axiosErr.response?.data?.message || "Registration failed");
     } finally {
       setLoading(false);
     }
