@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";  // import Link from next/link
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import api from "@/lib/api";
@@ -27,14 +28,13 @@ export default function LoginPage() {
       login(res.data.token);
       router.push("/chat");
     } catch (err: unknown) {
-  if (err instanceof Error && "response" in err) {
-    const apiError = err as { response?: { data?: { message?: string } } };
-    setError(apiError.response?.data?.message || "Login failed. Try again.");
-  } else {
-    setError("Login failed. Try again.");
-  }
-}
-     finally {
+      if (err instanceof Error && "response" in err) {
+        const apiError = err as { response?: { data?: { message?: string } } };
+        setError(apiError.response?.data?.message || "Login failed. Try again.");
+      } else {
+        setError("Login failed. Try again.");
+      }
+    } finally {
       setLoading(false);
     }
   };
@@ -43,9 +43,24 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-green-50">
       <div className="w-full max-w-sm bg-white rounded-lg shadow-lg p-8">
         {/* Logo / Title */}
-        <h1 className="text-2xl font-bold text-green-600 text-center mb-6">
+        <h1 className="text-2xl font-bold text-green-600 text-center mb-2">
           WhatsApp Clone
         </h1>
+
+        {/* New Notice Heading */}
+        <div className="bg-yellow-100 text-yellow-800 text-sm p-2 rounded mb-6 text-center">
+          If you are using this app for the first time, please{" "}
+          <Link
+            href="https://whatsapp-backend-ggjd.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline font-semibold text-yellow-900"
+          >
+            activate the backend
+          </Link>
+          . The backend is hosted on Render's free tier and will go inactive if there is no activity for ~15 minutes. The first request after inactivity may take 40–50 seconds to respond (cold start).
+        </div>
+
         <p className="text-sm text-gray-500 text-center mb-6">
           Sign in to continue
         </p>
@@ -103,9 +118,9 @@ export default function LoginPage() {
         {/* Extra Links */}
         <p className="text-xs text-gray-500 text-center mt-4">
           Don’t have an account?{" "}
-          <a href="/auth/register" className="text-green-600 hover:underline">
+          <Link href="/auth/register" className="text-green-600 hover:underline">
             Register
-          </a>
+          </Link>
         </p>
       </div>
     </div>
